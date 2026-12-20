@@ -1,0 +1,227 @@
+
+@import "tailwindcss";
+
+:root {
+  --font-primary: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  --section-padding-y: 6rem;
+  --section-padding-x: 5%;
+
+  --container-width: 1440px;
+  --container-padding: 2rem;
+  --navbar-height: 88px;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  --ease-default: ease;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-navbar: 300;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-tooltip: 600;
+}
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-background: #101418;
+  --color-surface: #20272A;
+  --color-surface-elevated: #293236;
+
+  --color-text-primary: #FCFBF8;
+  --color-text-secondary: #A8AAA6;
+  --color-text-inverse: #101418;
+
+  --color-primary: #183D32;
+  --color-primary-hover: #245343;
+
+  --color-accent: #B98255;
+  --color-accent-hover: #C9956B;
+
+  --color-border: #394143;
+  --color-border-strong: #59615F;
+
+  --color-success: #4D9B78;
+  --color-warning: #D6A14B;
+  --color-danger: #D66B62;
+  --color-info: #6C9BC5;
+
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #F4F0E8;
+  --color-surface: #FCFBF8;
+  --color-surface-elevated: #FFFFFF;
+
+  --color-text-primary: #20272A;
+  --color-text-secondary: #727773;
+  --color-text-inverse: #FFFFFF;
+
+  --color-primary: #183D32;
+  --color-primary-hover: #245343;
+
+  --color-accent: #A66F43;
+  --color-accent-hover: #8F5C36;
+
+  --color-border: #E2DED5;
+  --color-border-strong: #C8C2B7;
+
+  --color-success: #347B59;
+  --color-warning: #B9822E;
+  --color-danger: #C45149;
+  --color-info: #397BAF;
+
+  --color-overlay: rgba(20, 25, 22, 0.45);
+  --shadow-card: 0 12px 35px rgba(32, 39, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+
+  --color-foreground: var(--color-text-primary);
+  --color-muted: var(--color-text-secondary);
+  --color-inverse: var(--color-text-inverse);
+
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+
+  --font-sans: var(--font-primary);
+  --font-display: var(--font-heading);
+  --font-heading: var(--font-heading);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition:
+    background-color var(--duration-normal) var(--ease-default),
+    color var(--duration-normal) var(--ease-default);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --section-padding-y: 5rem;
+    --container-padding: 1.5rem;
+    --section-padding-x: 4%;
+    --navbar-height: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-padding-y: 3.5rem;
+    --container-padding: 1rem;
+    --section-padding-x: 1rem;
+    --navbar-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
