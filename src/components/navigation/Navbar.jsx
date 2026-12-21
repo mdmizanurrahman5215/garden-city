@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { useTheme } from "../../context/ThemeContext";
+import defaultLogo from "../../assets/logo.jpeg";
 
 const navigationLinks = [
   { label: "Home", path: "/" },
@@ -30,27 +31,35 @@ const copper = {
 
 const navbarTheme = {
   dark: {
-    background: "rgba(16, 21, 18, 0.78)",
+    background: "rgba(16, 21, 18, 0.82)",
     scrolledBackground: "rgba(16, 21, 18, 0.97)",
     mobileBackground: "rgba(16, 21, 18, 0.98)",
     border: "rgba(255, 135, 95, 0.25)",
   },
   light: {
-    background: "rgba(32, 39, 42, 0.88)",
+    background: "rgba(32, 39, 42, 0.90)",
     scrolledBackground: "rgba(32, 39, 42, 0.97)",
     mobileBackground: "rgba(32, 39, 42, 0.98)",
     border: "rgba(255, 135, 95, 0.35)",
   },
 };
 
-function Navbar({ onOpenAuth }) {
+function Navbar({
+  onOpenAuth,
+  logoSrc = defaultLogo,
+  logoAlt = "Asmi Garden City Official Logo",
+}) {
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
-
   const activeTheme = isDark ? navbarTheme.dark : navbarTheme.light;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [logoError, setLogoError] = useState(false);
+
+  useEffect(() => {
+    setLogoError(false);
+  }, [logoSrc]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -106,7 +115,6 @@ function Navbar({ onOpenAuth }) {
 
   const navLinkStyle = {
     color: copper.white,
-    opacity: 1,
     textShadow: "0 1px 6px rgba(0,0,0,0.9)",
   };
 
@@ -118,7 +126,8 @@ function Navbar({ onOpenAuth }) {
 
   const copperButtonStyle = {
     color: copper.dark,
-    background: "linear-gradient(110deg, #C66B42, #FF875F, #FFC2A5)",
+    background:
+      "linear-gradient(110deg, #C66B42, #FF875F, #FFC2A5)",
     border: `1px solid ${copper.soft}`,
     boxShadow: "0 0 18px rgba(255,135,95,0.35)",
   };
@@ -138,50 +147,55 @@ function Navbar({ onOpenAuth }) {
     >
       <nav
         aria-label="Primary navigation"
-        className="container-main grid min-h-[82px] grid-cols-[auto_1fr_auto] items-center gap-5 max-[1080px]:flex max-[1080px]:min-h-[74px] max-[1080px]:justify-between max-[480px]:min-h-[68px]"
+        className="mx-auto flex min-h-[112px] w-full max-w-[1600px] items-center justify-between gap-5 px-4 sm:px-6 lg:px-10 2xl:px-14 max-[480px]:min-h-[100px]"
       >
         <Link
           to="/"
           onClick={closeMenu}
           aria-label="Asmi Garden City Home"
-          className="group flex w-fit shrink-0 items-center gap-3"
+          className="group flex w-[112px] shrink-0 flex-col items-center justify-center gap-1.5"
         >
           <span
-            className="grid size-[42px] place-items-center rounded-xl border font-heading text-[22px] font-semibold transition-all duration-300"
+            className="flex size-12 items-center justify-center overflow-hidden rounded-lg border-2 bg-white p-1 transition-all duration-300 group-hover:border-[#FF875F]"
             style={{
-              color: copper.soft,
-              backgroundColor: copper.dark,
               borderColor: copper.deep,
-              boxShadow: "0 0 18px rgba(255,135,95,0.25)",
+              boxShadow: "0 0 18px rgba(255,135,95,0.3)",
             }}
           >
-            A.
+            {logoSrc && !logoError ? (
+              <img
+                src={logoSrc}
+                alt={logoAlt}
+                onError={() => setLogoError(true)}
+                className="block h-full w-full rounded-md object-contain"
+              />
+            ) : (
+              <span
+                className="font-heading text-xl font-semibold"
+                style={{ color: copper.deep }}
+              >
+                A.
+              </span>
+            )}
           </span>
 
-          <span className="flex flex-col leading-tight">
+          <span className="flex flex-col items-center leading-none">
             <span
-              className="text-[11px] font-bold tracking-[2.3px]"
-              style={{
-                color: copper.white,
-                textShadow: "0 1px 8px rgba(0,0,0,0.9)",
-              }}
+              className="text-[10px] font-bold tracking-[1.8px]"
+              style={{ color: copper.white }}
             >
               ASMI GARDEN
             </span>
-
             <span
-              className="text-[10px] font-semibold tracking-[2.8px]"
-              style={{
-                color: copper.primary,
-                textShadow: "0 0 12px rgba(255,135,95,0.7)",
-              }}
+              className="mt-1 text-[9px] font-semibold tracking-[2.5px]"
+              style={{ color: copper.primary }}
             >
               CITY
             </span>
           </span>
         </Link>
 
-        <div className="flex items-center justify-center gap-[clamp(16px,2vw,32px)] whitespace-nowrap max-[1080px]:hidden">
+        <div className="flex flex-1 items-center justify-center gap-[clamp(16px,2vw,32px)] whitespace-nowrap max-[1080px]:hidden">
           {navigationLinks.map((item) => (
             <NavLink
               key={item.path}
@@ -195,12 +209,12 @@ function Navbar({ onOpenAuth }) {
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center justify-self-end gap-2 sm:gap-2.5">
+        <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-2.5">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
-            className="grid size-[40px] shrink-0 place-items-center rounded-full border backdrop-blur-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,135,95,0.4)]"
+            className="grid size-10 shrink-0 place-items-center rounded-full border backdrop-blur-md transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,135,95,0.4)]"
             style={{
               color: copper.primary,
               backgroundColor: copper.dark,
@@ -217,7 +231,7 @@ function Navbar({ onOpenAuth }) {
           <Link
             to="/login"
             onClick={handleAuthClick("login")}
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl border px-3.5 text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,135,95,0.35)] max-[1080px]:hidden"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-xl border px-3.5 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,135,95,0.35)] max-[1080px]:hidden"
             style={glassButtonStyle}
           >
             Sign In
@@ -226,7 +240,7 @@ function Navbar({ onOpenAuth }) {
           <Link
             to="/signup"
             onClick={handleAuthClick("signup")}
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 max-[1080px]:hidden"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-4 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 max-[1080px]:hidden"
             style={copperButtonStyle}
           >
             <UserPlus size={14} strokeWidth={2.3} />
@@ -235,7 +249,7 @@ function Navbar({ onOpenAuth }) {
 
           <Link
             to="/contact"
-            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-4 text-xs font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,135,95,0.35)] max-[640px]:hidden"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border px-4 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(255,135,95,0.35)] max-[640px]:hidden"
             style={glassButtonStyle}
           >
             Book a Viewing
@@ -248,7 +262,7 @@ function Navbar({ onOpenAuth }) {
             aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="hidden size-[40px] shrink-0 place-items-center rounded-xl border backdrop-blur-md transition-all duration-300 max-[1080px]:grid"
+            className="hidden size-10 shrink-0 place-items-center rounded-xl border transition-all duration-300 max-[1080px]:grid"
             style={glassButtonStyle}
           >
             {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -259,7 +273,7 @@ function Navbar({ onOpenAuth }) {
       <div
         id="mobile-navigation"
         aria-hidden={!isMenuOpen}
-        className={`absolute inset-x-0 top-full flex flex-col gap-1.5 border-t px-6 py-5 shadow-2xl backdrop-blur-xl transition-all duration-300 min-[1081px]:hidden ${
+        className={`absolute inset-x-0 top-full flex flex-col gap-1.5 border-t px-4 py-5 shadow-2xl backdrop-blur-xl transition-all duration-300 sm:px-6 min-[1081px]:hidden ${
           isMenuOpen
             ? "pointer-events-auto visible translate-y-0 opacity-100"
             : "pointer-events-none invisible -translate-y-2 opacity-0"
@@ -285,7 +299,6 @@ function Navbar({ onOpenAuth }) {
             style={navLinkStyle}
           >
             <span>{item.label}</span>
-
             <span
               className="size-1.5 rounded-full"
               style={{
@@ -300,7 +313,7 @@ function Navbar({ onOpenAuth }) {
           <Link
             to="/login"
             onClick={handleAuthClick("login")}
-            className="inline-flex min-h-11 items-center justify-center rounded-xl border px-4 text-sm font-semibold transition-all"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border px-4 text-sm font-semibold"
             style={glassButtonStyle}
           >
             Sign In
@@ -309,7 +322,7 @@ function Navbar({ onOpenAuth }) {
           <Link
             to="/signup"
             onClick={handleAuthClick("signup")}
-            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold transition-all hover:brightness-110"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-bold"
             style={copperButtonStyle}
           >
             <UserPlus size={15} />
@@ -320,7 +333,7 @@ function Navbar({ onOpenAuth }) {
         <Link
           to="/contact"
           onClick={closeMenu}
-          className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold transition-all"
+          className="mt-1 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border px-5 text-sm font-semibold"
           style={glassButtonStyle}
         >
           Book a Viewing
