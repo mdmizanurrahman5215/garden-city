@@ -1,0 +1,108 @@
+export const servicesContent = {
+  eyebrow: "Our Services",
+  title: "Exceptional Services Tailored to Your Lifestyle",
+  description:
+    "From architectural customization to dedicated property care and concierge support, we ensure an uncompromised living experience at Asmi Garden City.",
+  items: [
+    {
+      id: "customization",
+      number: "01",
+      icon: "ruler",
+      title: "Architectural Customization",
+      summary:
+        "Work directly with our design consultants to tailor interior layouts, premium material selections, and bespoke cabinetry to match your vision.",
+      linkLabel: "Learn More about Custom Design",
+      linkTo: "/services/customization",
+      previewEyebrow: "Service Overview — Architectural Customization",
+      previewTitle: "Your Vision, Executed by Master Architects",
+      highlights: [
+        "Personal Design Consultations",
+        "Premium Finishes Portfolio",
+        "Structural Modifications Allowed",
+      ],
+      topLeftBadge: "Featured Service • Bespoke Craft",
+      topRightBadge: "Tailored for You",
+      primaryCtaLabel: "Consult Our Design Team",
+      primaryCtaTo: "/contact?service=design",
+      secondaryCtaLabel: "View Sample Layouts",
+      secondaryCtaTo: "/projects/layouts",
+      image:
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85",
+    },
+    {
+      id: "property-management",
+      number: "02",
+      icon: "building",
+      title: "Dedicated Property Management",
+      summary:
+        "On-site maintenance, landscaping, housekeeping, and common area stewardship.",
+      linkLabel: "Explore Property Care",
+      linkTo: "/services/property-management",
+      previewEyebrow: "Service Overview — Property Management",
+      previewTitle: "Effortless Upkeep Around the Clock",
+      highlights: [
+        "Dedicated Facility Manager",
+        "Preventive MEP Maintenance",
+        "Tenant & Lease Support",
+      ],
+      topLeftBadge: "Estate Operations • SLA Backed",
+      topRightBadge: "Turnkey Care",
+      primaryCtaLabel: "Request Management Deck",
+      primaryCtaTo: "/contact?service=management",
+      secondaryCtaLabel: "See Care Plans",
+      secondaryCtaTo: "/services/property-management",
+      image:
+        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1600&q=85",
+    },
+    {
+      id: "security",
+      number: "03",
+      icon: "shield",
+      title: "24/7 Security & Smart Surveillance",
+      summary:
+        "Multi-tier perimeter security, digital access control, and emergency response teams.",
+      linkLabel: "Review Safety Protocols",
+      linkTo: "/services/security",
+      previewEyebrow: "Service Overview — Smart Security",
+      previewTitle: "Layered Protection for Total Peace of Mind",
+      highlights: [
+        "AI Perimeter Monitoring",
+        "Biometric & Visitor Gate Pass",
+        "On-Site Rapid Response",
+      ],
+      topLeftBadge: "Command Center • 24/7 Active",
+      topRightBadge: "Gated Sanctuary",
+      primaryCtaLabel: "Book Security Walkthrough",
+      primaryCtaTo: "/contact?service=security",
+      secondaryCtaLabel: "Masterplan Safety",
+      secondaryCtaTo: "/#showcase-3d",
+      image:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85",
+    },
+    {
+      id: "concierge",
+      number: "04",
+      icon: "concierge",
+      title: "Lifestyle Concierge & Club Amenities",
+      summary:
+        "Private event planning, guest hosting, sports court bookings, and wellness club access.",
+      linkLabel: "Discover Club Privileges",
+      linkTo: "/services/concierge",
+      previewEyebrow: "Service Overview — Lifestyle Concierge",
+      previewTitle: "Hospitality Inspired by Five-Star Resorts",
+      highlights: [
+        "Private Dining & Event Desk",
+        "Infinity Pool & Spa Booking",
+        "Chauffeur & Travel Desk",
+      ],
+      topLeftBadge: "Resident Privileges • Club Access",
+      topRightBadge: "Members Only",
+      primaryCtaLabel: "Schedule Club Tour",
+      primaryCtaTo: "/contact?service=concierge",
+      secondaryCtaLabel: "Explore Clubhouse",
+      secondaryCtaTo: "/projects/clubhouse",
+      image:
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85",
+    },
+  ],
+};
