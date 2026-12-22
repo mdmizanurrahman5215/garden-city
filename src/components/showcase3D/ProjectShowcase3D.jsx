@@ -5,8 +5,8 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import ShowcaseViewport from "./ShowcaseViewport";
 import ShowcaseZoneList from "./ShowcaseZoneList";
-import { showcase3DContent } from "../../data/showcase3D.js";
-// import { showcase3DContent } from "../../data/showcase3D";
+import { showcase3DContent } from "../../data/showcase3D.JS";
+
 
 function ProjectShowcase3D() {
   const zones = Array.isArray(showcase3DContent?.zones) ? showcase3DContent.zones : [];
